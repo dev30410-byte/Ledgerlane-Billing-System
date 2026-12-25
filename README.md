@@ -2,6 +2,10 @@
 
 A responsive billing and inventory workspace for retailers. The application uses React, TypeScript, Tailwind CSS, Recharts and Lucide on the frontend, and FastAPI, SQLAlchemy, Alembic and PostgreSQL on the backend.
 
+## Publish online
+
+Follow the [Render preview guide](docs/render-preview.md) to publish a temporary online preview. Free databases expire, so use paid resources and backups for real business records.
+
 ## Quick start with Docker
 
 Install Docker with Compose, then run these commands from the project directory.

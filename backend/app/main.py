@@ -104,7 +104,8 @@ def me(user=Depends(current), db: Session = Depends(db_session)):
 @app.post("/api/recovery")
 def recovery(data: Recovery, db: Session = Depends(db_session)):
     host = os.getenv("SMTP_HOST")
-    if not host:
+    public_url = os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL")
+    if not host or not public_url or not os.getenv("SMTP_FROM"):
         raise HTTPException(503, "Account recovery email is not configured. Contact your administrator.")
     u = db.scalar(select(User).where(User.email == data.email.strip().lower(), User.active == True))
     if u:
@@ -113,7 +114,7 @@ def recovery(data: Recovery, db: Session = Depends(db_session)):
         msg["Subject"] = "Reset your Ledgerlane password"
         msg["From"] = os.environ["SMTP_FROM"]
         msg["To"] = u.email
-        msg.set_content("Reset your password: " + os.environ["PUBLIC_URL"].rstrip("/") + "/?reset=" + token)
+        msg.set_content("Reset your password: " + public_url.rstrip("/") + "/?reset=" + token)
         try:
             with smtplib.SMTP(host, int(os.getenv("SMTP_PORT", "587")), timeout=15) as smtp:
                 smtp.starttls()
